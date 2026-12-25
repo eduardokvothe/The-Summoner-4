@@ -1,0 +1,26 @@
+name: Compilar Mod (Fabric 26.4)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '25'
+          distribution: 'temurin'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.4.0'
+      - run: gradle build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: the_summoner-26.4-jar
+          path: |
+            build/libs/*.jar
+            !build/libs/*-sources.jar
